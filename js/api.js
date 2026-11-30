@@ -13,3 +13,11 @@
 //         console.error(error.message);
 //     }
 // }
+
+export async function fetchData(url) {
+    return fetch(url)
+    .then(read => read.json())
+    .then(data => {
+        return data
+    })
+}

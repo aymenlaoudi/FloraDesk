@@ -6,7 +6,7 @@
     <link href="./src/output.css" rel="stylesheet">
     <title>FloraDesk</title>
 </head>
-<body>
+<body class="bg-[#F5F5F5]">
     <header class="flex justify-between w-full h-20 border-b border-black">
         <a class="flex items-center gap-4 mx-4" href="./index.html">
             <img class="w-8" src="./img/logo FloraDesk.png" alt="logo">
@@ -24,11 +24,26 @@
                 <li href="" class="p-4 font-bold border rounded-xl hover:bg-green-700 cursor-pointer">Plantes</li>
                 <li href="" class="p-4 font-bold border rounded-xl hover:bg-green-700 cursor-pointer">Météo</li>
             </ul>
-        </aside>
-    </div>
-    <main>
+        </aside>  
+    <main class="w-full">
+        <section class="grid grid-cols-3 gap-4 my-4 mx-4">
+            <div class="shadow-xl rounded-xl text-center bg-white flex flex-col p-4 pb-7">
+                <span class="text-xl text-gray-400 font-medium">références</span>
+                <span class="p-4 font-bold text-3xl" id="references"></span>
+            </div>
+            <div class="shadow-xl rounded-xl text-center bg-white flex flex-col p-4 pb-7">
+                <span class="text-xl text-gray-400 font-medium">quantité totale</span>
+                <span class="p-4 font-bold text-3xl" id="quantite"></span>
+            </div>
+            <div class="shadow-xl rounded-xl text-center bg-white flex flex-col p-4 pb-7">
+                <span class="text-xl text-gray-400 font-medium">valeur financière</span>
+                <span class="p-4 font-bold text-3xl" id="valeur"></span>
+            </div>
+        </section>
     </main>
+    </div>
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/api.js"></script>
+    <script type="module" src="./js/render.js"></script>
 </body>
 </html>
