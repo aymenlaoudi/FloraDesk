@@ -9,15 +9,26 @@
 <body>
     <header class="flex justify-between w-full h-20 border-b border-black">
         <a class="flex items-center gap-4 mx-4" href="./index.html">
-            <img class="w-8 " src="./img/logo FloraDesk.png" alt="logo">
+            <img class="w-8" src="./img/logo FloraDesk.png" alt="logo">
             <h2 class="font-bold text-lg text-green-700">FloraDesk</h2>
         </a>
-        <div>
-            <p>test</p>
+        <div class="mx-8 flex items-center">
+            <input id="search" type="text" class="bg-gray-200 w-100 h-10 rounded-sm text-center">
         </div>
     </header>
+    <div class="flex min-h-screen font-sans">
+        <aside class="w-[250px] shrink-0 bg-[#2c3e50] p-5 text-white">
+            <h2 class="text-xl font-bold">Menu</h2>
+            <ul class="mt-5 space-y-3">
+                <li href="" class="p-4 font-bold border rounded-xl hover:bg-green-700 cursor-pointer">Tableau de bord</li>
+                <li href="" class="p-4 font-bold border rounded-xl hover:bg-green-700 cursor-pointer">Plantes</li>
+                <li href="" class="p-4 font-bold border rounded-xl hover:bg-green-700 cursor-pointer">Météo</li>
+            </ul>
+        </aside>
+    </div>
     <main>
-
     </main>
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/api.js"></script>
 </body>
 </html>
