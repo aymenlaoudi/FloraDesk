@@ -13,9 +13,6 @@
             <img class="w-8" src="./img/logo FloraDesk.png" alt="logo">
             <h2 class="font-bold text-lg text-green-700">FloraDesk</h2>
         </a>
-        <div class="mx-8 flex items-center">
-            <input id="search" type="text" class="bg-gray-200 w-100 h-10 rounded-sm text-center">
-        </div>
     </header>
     <div class="flex min-h-screen font-sans">
         <aside class="w-[250px] shrink-0 bg-[#2c3e50] p-5 text-white">
@@ -119,6 +116,11 @@
             </div>
         </section>
         <section class="cards grid grid-cols-3 gap-4 bg-[#F5F5F5] p-6 m-4">
+        </section>
+        <section id="pagination" class="flex justify-center gap-2 mb-20">
+            <button type="button" id="prevBtn" class="w-10 h-10 border-1 rounded-xl bg-white cursor-pointer hover:bg-green-400"><i class="fa-solid fa-chevron-left"></i></button>
+            <div id="pageNumbers" class="flex gap-2"></div>
+            <button type="button" id="nextBtn" class="w-10 h-10 border-1 rounded-xl bg-white cursor-pointer hover:bg-green-400"><i class="fa-solid fa-chevron-right"></i></button>
         </section>
     </main>
     </div>

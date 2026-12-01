@@ -20,5 +20,6 @@ export function plantsCard(element) {
     <button class="rounded-xl border border-gray-200 bg-gray-50 w-full py-2 cursor-pointer hover:bg-red-600 hover:text-white">Supprimer</button>
     </div>
     </div>
+    </div>
    `
 }
