@@ -12,16 +12,14 @@
     --color-yellow-50: oklch(98.7% 0.026 102.212);
     --color-yellow-200: oklch(94.5% 0.129 101.54);
     --color-green-50: oklch(98.2% 0.018 155.826);
-    --color-green-400: oklch(79.2% 0.209 151.711);
+    --color-green-500: oklch(72.3% 0.219 149.579);
     --color-green-700: oklch(52.7% 0.154 150.069);
-    --color-blue-400: oklch(70.7% 0.165 254.624);
+    --color-green-800: oklch(44.8% 0.119 151.328);
     --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-gray-50: oklch(98.5% 0.002 247.839);
     --color-gray-100: oklch(96.7% 0.003 264.542);
     --color-gray-200: oklch(92.8% 0.006 264.531);
-    --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-gray-400: oklch(70.7% 0.022 261.325);
-    --color-gray-500: oklch(55.1% 0.027 264.364);
     --color-taupe-50: oklch(98.6% 0.002 67.8);
     --color-taupe-100: oklch(96% 0.002 17.2);
     --color-taupe-200: oklch(92.2% 0.005 34.3);
@@ -211,14 +209,8 @@
   .mx-8 {
     margin-inline: calc(var(--spacing) * 8);
   }
-  .mx-10 {
-    margin-inline: calc(var(--spacing) * 10);
-  }
   .my-4 {
     margin-block: calc(var(--spacing) * 4);
-  }
-  .my-10 {
-    margin-block: calc(var(--spacing) * 10);
   }
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
@@ -252,12 +244,6 @@
   }
   .w-16 {
     width: calc(var(--spacing) * 16);
-  }
-  .w-70 {
-    width: calc(var(--spacing) * 70);
-  }
-  .w-90 {
-    width: calc(var(--spacing) * 90);
   }
   .w-100 {
     width: calc(var(--spacing) * 100);
@@ -315,9 +301,6 @@
   .rounded-2xl {
     border-radius: var(--radius-2xl);
   }
-  .rounded-full {
-    border-radius: calc(infinity * 1px);
-  }
   .rounded-sm {
     border-radius: var(--radius-sm);
   }
@@ -359,18 +342,6 @@
   .bg-green-50 {
     background-color: var(--color-green-50);
   }
-  .bg-taupe-50 {
-    background-color: var(--color-taupe-50);
-  }
-  .bg-taupe-100 {
-    background-color: var(--color-taupe-100);
-  }
-  .bg-taupe-200 {
-    background-color: var(--color-taupe-200);
-  }
-  .bg-taupe-400 {
-    background-color: var(--color-taupe-400);
-  }
   .bg-white {
     background-color: var(--color-white);
   }
@@ -388,9 +359,6 @@
   }
   .p-6 {
     padding: calc(var(--spacing) * 6);
-  }
-  .px-3 {
-    padding-inline: calc(var(--spacing) * 3);
   }
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
@@ -459,8 +427,14 @@
   .text-gray-400 {
     color: var(--color-gray-400);
   }
+  .text-green-500 {
+    color: var(--color-green-500);
+  }
   .text-green-700 {
     color: var(--color-green-700);
+  }
+  .text-green-800 {
+    color: var(--color-green-800);
   }
   .text-orange-400 {
     color: var(--color-orange-400);
