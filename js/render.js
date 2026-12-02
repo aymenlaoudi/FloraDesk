@@ -79,11 +79,11 @@ search.addEventListener('input',()=>{
 
 renderCards()
 
-// const filter = document.querySelector('#filter')
-// function filterPlants() {
-//     const category = filter.value
-//     filteredPlants = data.plants.filter(plant => plant.category === category)
-//     currentPage = 1
-//     renderCards()
-// }
-// filter.addEventListener('change',filterPlants)
+const filter = document.querySelector('#filter')
+function filterPlants() {
+    const category = filter.value
+    filteredPlants = data.plants.filter(plant => plant.category === category)
+    currentPage = 1
+    renderCards()
+}
+filter.addEventListener('change',filterPlants)
