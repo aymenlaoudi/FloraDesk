@@ -7,15 +7,12 @@ const reference = document.querySelector('#references')
 const quantite = document.querySelector('#quantite')
 const valeur = document.querySelector('#valeur')
 reference.textContent = data.plants.length
-let count = 0
-let price = 0
-data.plants.forEach(e => {
-    count += e.quantity
-    price += e.price
-});
-console.log(count);
-quantite.textContent = count
-valeur.textContent = price + " DH"
+
+const quantity = data.plants.reduce((acc , plant) => (acc + plant.quantity),0)
+const value = data.plants.reduce((acc , plant) => (acc + (plant.price * plant.quantity)),0)
+
+quantite.textContent = quantity
+valeur.textContent = value + " DH"
 
 const cards = document.querySelector('.cards')
 
@@ -23,12 +20,14 @@ const pageNumbers = document.querySelector('#pageNumbers')
 
 let cardPerPage = 12
 let currentPage = 1
-const totalPages = Math.ceil(data.plants.length / cardPerPage)
+let filteredPlants = data.plants
+let totalPages = 1
 
 function renderCards() {
+    totalPages = Math.ceil(filteredPlants.length / cardPerPage)
     const startIndex = (currentPage - 1) * cardPerPage
     const endIndex = startIndex + cardPerPage
-    const pageItems = data.plants.slice(startIndex,endIndex)
+    const pageItems = filteredPlants.slice(startIndex,endIndex)
     cards.innerHTML= ""
     pageItems.forEach(plant => {
         cards.innerHTML += plantsCard(plant)
@@ -37,16 +36,16 @@ function renderCards() {
     let start = currentPage - 1
     if (start < 1) start = 1
 
-    let end = start + 2
+    let end = start + 4
     if (end > totalPages) {
-        end = totalPages
-        start = end - 2
+        end = totalPages + 1
+        start = end - 4
         if (start < 1) start = 1
     }
     pageNumbers.innerHTML = ""
     for (let i = start; i < end ; i++) {
-        const active = i === currentPage ? "bg-green-500 text-white" : "bg-white";
-        pageNumbers.innerHTML += `<button class="w-10 h-10 rounded-xl border ${active}">${i}</button>`
+        const active = i === currentPage ? "bg-green-500 hover:bg-green-500 text-white" : "bg-white";
+        pageNumbers.innerHTML += `<button class="w-10 h-10 rounded-xl border ${active} hover:bg-green-300 cursor-pointer">${i}</button>`
     }
 }
 
@@ -66,4 +65,25 @@ btns.addEventListener('click',(e) => {
    renderCards()
 })
 
+
+const search = document.querySelector('#search')
+function searchPlants() {
+    const plants = search.value.toLowerCase().trim()
+    filteredPlants = data.plants.filter(plant => plant.name.toLowerCase().startsWith(plants) || plant.scientificName.toLowerCase().startsWith(plants))
+    currentPage = 1
+    renderCards()
+}
+search.addEventListener('input',()=>{
+    return searchPlants()
+})
+
 renderCards()
+
+// const filter = document.querySelector('#filter')
+// function filterPlants() {
+//     const category = filter.value
+//     filteredPlants = data.plants.filter(plant => plant.category === category)
+//     currentPage = 1
+//     renderCards()
+// }
+// filter.addEventListener('change',filterPlants)
