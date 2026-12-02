@@ -87,3 +87,22 @@ function filterPlants() {
     renderCards()
 }
 filter.addEventListener('change',filterPlants)
+
+const tri = document.querySelector('#tri')
+function triPlants() {
+    const trie = tri.value
+    console.log(trie)
+    if(trie === "nom(A-Z)")
+        filteredPlants = data.plants.sort((a,b)=> a.name.localeCompare(b.name))
+    if(trie === "nom(Z-A)")
+        filteredPlants = data.plants.sort((a,b)=> b.name.localeCompare(a.name))
+    if(trie === "prix(croissant)")
+        filteredPlants = data.plants.sort((a,b) => b.price - a.price)
+    if(trie === "prix(décroissant)")
+        filteredPlants = data.plants.sort((a,b) => a.price - b.price)
+    if(trie === "quantité")
+        filteredPlants = data.plants.sort((a,b) => b.quantity - a.quantity)
+    currentPage = 1
+    renderCards()
+}
+tri.addEventListener('change',triPlants)
