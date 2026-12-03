@@ -1,5 +1,5 @@
 import { fetchData } from "./api.js";
-import { plantsCard } from "./plants.js";
+import { plantsCard , renderModal , openModal , modifyModal } from "./plants.js";
 
 const data = await fetchData('./data/plants.json')
 
@@ -69,7 +69,7 @@ btns.addEventListener('click',(e) => {
 const search = document.querySelector('#search')
 function searchPlants() {
     const plants = search.value.toLowerCase().trim()
-    filteredPlants = data.plants.filter(plant => plant.name.toLowerCase().startsWith(plants) || plant.scientificName.toLowerCase().startsWith(plants))
+    filteredPlants = data.plants.filter(plant => plant.name.toLowerCase().startsWith(plants))
     currentPage = 1
     renderCards()
 }
@@ -106,3 +106,27 @@ function triPlants() {
     renderCards()
 }
 tri.addEventListener('change',triPlants)
+
+
+renderModal()
+
+
+cards.addEventListener('click', (e)=>{
+    const modifyCard = e.target.closest('.modify-btn')
+    console.log(modifyCard);
+    if (modifyCard){
+        const m_id = modifyCard.dataset.id
+        console.log(m_id)
+        let modify_content = data.plants.find(p => p.id == m_id)
+        modifyModal(modify_content)
+    }
+    const supCard = e.target.closest('.delete-btn')
+    if (supCard){
+        const s_id = supCard.dataset.id
+        console.log(s_id);
+        let sup_card = data.plants.find(p => p.id == s_id)
+        console.log(sup_card);
+        if(confirm('Voulez-vous supprimer cette plante ?')){
+        }
+    }
+})
