@@ -1,21 +1,19 @@
 import { fetchData } from "./api.js";
-import { plantsCard , renderModal , openModal , modifyModal } from "./plants.js";
+import { plantsCard , openModal , modifyModal } from "./plants.js";
 
 const data = await fetchData('./data/plants.json')
+const saved = localStorage.getItem('plants')
+if(saved) data.plants = JSON.parse(saved)
 
 const reference = document.querySelector('#references')
 const quantite = document.querySelector('#quantite')
 const valeur = document.querySelector('#valeur')
 reference.textContent = data.plants.length
 
-const quantity = data.plants.reduce((acc , plant) => (acc + plant.quantity),0)
-const value = data.plants.reduce((acc , plant) => (acc + (plant.price * plant.quantity)),0)
-
-quantite.textContent = quantity
-valeur.textContent = value + " DH"
+quantite.textContent = data.plants.reduce((acc , plant) => (acc + plant.quantity),0)
+valeur.textContent = data.plants.reduce((acc , plant) => (acc + (plant.price * plant.quantity)),0) + " DH"
 
 const cards = document.querySelector('.cards')
-
 const pageNumbers = document.querySelector('#pageNumbers')
 
 let cardPerPage = 12
@@ -33,17 +31,11 @@ function renderCards() {
         cards.innerHTML += plantsCard(plant)
     })
 
-    let start = currentPage - 1
-    if (start < 1) start = 1
+    let start = Math.floor((currentPage - 1) / 5) * 5 + 1
+    let end = Math.min(start + 4 , totalPages)
 
-    let end = start + 4
-    if (end > totalPages) {
-        end = totalPages + 1
-        start = end - 4
-        if (start < 1) start = 1
-    }
     pageNumbers.innerHTML = ""
-    for (let i = start; i < end ; i++) {
+    for (let i = start; i <= end ; i++) {
         const active = i === currentPage ? "bg-green-500 hover:bg-green-500 text-white" : "bg-white";
         pageNumbers.innerHTML += `<button class="w-10 h-10 rounded-xl border ${active} hover:bg-green-300 cursor-pointer">${i}</button>`
     }
@@ -107,10 +99,11 @@ function triPlants() {
 }
 tri.addEventListener('change',triPlants)
 
-
+function renderModal() {
+    const ajout = document.querySelector('#ajout')
+    ajout.addEventListener('click',openModal)
+}
 renderModal()
-
-
 cards.addEventListener('click', (e)=>{
     const modifyCard = e.target.closest('.modify-btn')
     console.log(modifyCard);
@@ -129,4 +122,31 @@ cards.addEventListener('click', (e)=>{
         if(confirm('Voulez-vous supprimer cette plante ?')){
         }
     }
+})
+
+const content = document.querySelector('#modal-content')
+const modal = document.querySelector('#modal-card')
+
+content.addEventListener('click',(e)=>{
+    if (e.target.closest('.cancelBtn'))
+        modal.classList.add('hidden')
+    const save = e.target.closest('.saveBtn')
+    if(!save) return
+    if(save.dataset.id) return
+    
+    let newID = data.plants.length + 1
+    const newPlant = {
+        id : `plt-${newID}`,
+        name : document.querySelector('.a-name').value,
+        scientificName : document.querySelector('.a-scientific').value,
+        category : document.querySelector('.a-category').value,
+        exposition : document.querySelector('.a-exposition').value,
+        quantity : Number(document.querySelector('.a-quantity').value),
+        price : Number(document.querySelector('.a-price').value),
+        image : document.querySelector('.a-image').value
+    }
+    data.plants.push(newPlant)
+    localStorage.setItem('plants',JSON.stringify(data.plants))
+    renderCards()
+    modal.classList.add('hidden')
 })
