@@ -101,13 +101,13 @@ export function modifyModal(element) {
     <div>
         <div>
             <label class="text-xs font-semibold">Nom de la plante</label>
-            <input type="text" placeholder="Nom de la plante" class="w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
+            <input type="text" placeholder="Nom de la plante" class="m-name w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
             value="${element.name}">
         </div>
 
         <div>
             <label class="text-xs font-semibold">Nom scientifique</label>
-            <input type="text" placeholder="Nom scientifique" class="w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
+            <input type="text" placeholder="Nom scientifique" class="m-scientific w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
             value="${element.scientificName}">
         </div>
     </div>
@@ -137,17 +137,17 @@ export function modifyModal(element) {
     <div>
         <div>
             <label class="text-xs font-semibold">Quantité en stock</label>
-            <input type="number" placeholder="Quantité en stock" class="w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
+            <input type="number" placeholder="Quantité en stock" class="m-quantity w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
             value="${element.quantity}">
         </div>
         <div>
             <label class="text-xs font-semibold">Prix unitaire (DH)</label>
-            <input type="number" placeholder="Prix unitaire (DH)" class="w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
+            <input type="number" placeholder="Prix unitaire (DH)" class="m-price w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
             value="${element.price}">
         </div>
         <div>
             <label class="text-xs font-semibold">URL de l'image</label>
-            <input type="text" placeholder="https://..." class="w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
+            <input type="text" placeholder="https://..." class="m-image w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
             value="${element.image}">
         </div>
         <p class="errorMessage text-red-500 text-sm hidden">Remplis tous les champs obligatoires</p>

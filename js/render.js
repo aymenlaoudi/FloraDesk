@@ -132,7 +132,21 @@ content.addEventListener('click',(e)=>{
         modal.classList.add('hidden')
     const save = e.target.closest('.saveBtn')
     if(!save) return
-    if(save.dataset.id) return
+    if(save.dataset.id){
+        const plant = data.plants.find(p => p.id == save.dataset.id)
+        plant.name = document.querySelector('.m-name').value
+        plant.scientificName = document.querySelector('.m-scientific').value
+        plant.category = document.querySelector('.m-category').value
+        plant.exposition = document.querySelector('.m-exposition').value
+        plant.quantity =Number( document.querySelector('.m-quantity').value)
+        plant.price = Number(document.querySelector('.m-price').value)
+        plant.image = document.querySelector('.m-image').value
+
+        localStorage.setItem('plants', JSON.stringify(data.plants))
+        renderCards()
+        modal.classList.add('hidden')
+        return
+    }
     
     let newID = data.plants.length + 1
     const newPlant = {
