@@ -11,7 +11,7 @@ const valeur = document.querySelector('#valeur')
 reference.textContent = data.plants.length
 
 quantite.textContent = data.plants.reduce((acc , plant) => (acc + plant.quantity),0)
-valeur.textContent = data.plants.reduce((acc , plant) => (acc + (plant.price * plant.quantity)),0) + " DH"
+valeur.textContent = data.plants.reduce((acc , plant) => (acc + (plant.price * plant.quantity)),0)
 
 const cards = document.querySelector('.cards')
 const pageNumbers = document.querySelector('#pageNumbers')
@@ -120,6 +120,10 @@ cards.addEventListener('click', (e)=>{
         let sup_card = data.plants.find(p => p.id == s_id)
         console.log(sup_card);
         if(confirm('Voulez-vous supprimer cette plante ?')){
+            data.plants = data.plants.filter(p => p.id != s_id)
+            localStorage.setItem('plants',JSON.stringify(data.plants))
+            filteredPlants = data.plants
+            renderCards()
         }
     }
 })
