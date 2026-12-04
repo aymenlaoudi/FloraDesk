@@ -9,10 +9,6 @@ if(saved) data.plants = JSON.parse(saved)
 const reference = document.querySelector('#references')
 const quantite = document.querySelector('#quantite')
 const valeur = document.querySelector('#valeur')
-reference.textContent = data.plants.length
-
-quantite.textContent = data.plants.reduce((acc , plant) => (acc + plant.quantity),0)
-valeur.textContent = data.plants.reduce((acc , plant) => (acc + (plant.price * plant.quantity)),0)
 
 const cards = document.querySelector('.cards')
 const pageNumbers = document.querySelector('#pageNumbers')
@@ -22,8 +18,17 @@ let currentPage = 1
 let filteredPlants = data.plants
 let totalPages = 1
 
+function renderStats() {
+    reference.textContent = data.plants.length
+    quantite.textContent = data.plants.reduce((acc , plant) => (acc + plant.quantity),0)
+    valeur.textContent = data.plants.reduce((acc , plant) => (acc + (plant.price * plant.quantity)),0)
+}
+renderStats()
+
 function renderCards() {
     totalPages = Math.ceil(filteredPlants.length / cardPerPage)
+    if (currentPage > totalPages) currentPage = totalPages
+    if (currentPage < 1) currentPage = 1
     const startIndex = (currentPage - 1) * cardPerPage
     const endIndex = startIndex + cardPerPage
     const pageItems = filteredPlants.slice(startIndex,endIndex)
@@ -58,54 +63,6 @@ btns.addEventListener('click',(e) => {
    renderCards()
 })
 
-
-const search = document.querySelector('#search')
-function searchPlants() {
-    const plants = search.value.toLowerCase().trim()
-    filteredPlants = data.plants.filter(plant => plant.name.trim().toLowerCase().startsWith(plants) || plant.scientificName.trim().toLowerCase().startsWith(plants))
-    if(filteredPlants.length === 0){
-        message.classList.remove('hidden')
-        return showMessage()
-    }else{
-        message.classList.add('hidden')
-    }
-    currentPage = 1
-    renderCards()
-}
-search.addEventListener('input',()=>{
-    return searchPlants()
-})
-
-renderCards()
-
-const filter = document.querySelector('#filter')
-function filterPlants() {
-    const category = filter.value
-    filteredPlants = data.plants.filter(plant => plant.category === category)
-    currentPage = 1
-    renderCards()
-}
-filter.addEventListener('change',filterPlants)
-
-const tri = document.querySelector('#tri')
-function triPlants() {
-    const trie = tri.value
-    console.log(trie)
-    if(trie === "nom(A-Z)")
-        filteredPlants = data.plants.sort((a,b)=> a.name.localeCompare(b.name))
-    if(trie === "nom(Z-A)")
-        filteredPlants = data.plants.sort((a,b)=> b.name.localeCompare(a.name))
-    if(trie === "prix(croissant)")
-        filteredPlants = data.plants.sort((a,b) => b.price - a.price)
-    if(trie === "prix(décroissant)")
-        filteredPlants = data.plants.sort((a,b) => a.price - b.price)
-    if(trie === "quantité")
-        filteredPlants = data.plants.sort((a,b) => b.quantity - a.quantity)
-    currentPage = 1
-    renderCards()
-}
-tri.addEventListener('change',triPlants)
-
 function renderModal() {
     const ajout = document.querySelector('#ajout')
     ajout.addEventListener('click',openModal)
@@ -124,13 +81,11 @@ cards.addEventListener('click', (e)=>{
     if (supCard){
         const s_id = supCard.dataset.id
         console.log(s_id);
-        let sup_card = data.plants.find(p => p.id == s_id)
-        console.log(sup_card);
         if(confirm('Voulez-vous supprimer cette plante ?')){
             data.plants = data.plants.filter(p => p.id != s_id)
             localStorage.setItem('plants',JSON.stringify(data.plants))
-            filteredPlants = data.plants
-            renderCards()
+            renderStats()
+            applyFilters()
         }
     }
 })
@@ -165,14 +120,14 @@ content.addEventListener('click',(e)=>{
         plant.image = document.querySelector('.m-image').value
 
         localStorage.setItem('plants', JSON.stringify(data.plants))
-        renderCards()
+        renderStats()
+        applyFilters()
         modal.classList.add('hidden')
         return
     }
-    
-    let newID = data.plants.length + 1
+
     const newPlant = {
-        id : `plt-${newID}`,
+        id : `plt-${Date.now()}`,
         name : document.querySelector('.a-name').value,
         scientificName : document.querySelector('.a-scientific').value,
         category : document.querySelector('.a-category').value,
@@ -182,17 +137,62 @@ content.addEventListener('click',(e)=>{
         image : document.querySelector('.a-image').value
     }
     data.plants.push(newPlant)
+    renderStats()
     localStorage.setItem('plants',JSON.stringify(data.plants))
-    renderCards()
+    applyFilters()
     modal.classList.add('hidden')
 })
 
 const message = document.querySelector('#message')
 const div = document.createElement('div')
 const p = document.createElement('p')
-p.textContent = "Plantes Introuvable"
+message.textContent = "Plantes Introuvable"
 div.append(p)
-function showMessage() {
-    message.append(div)
+
+const search = document.querySelector('#search')
+const filter = document.querySelector('#filter')
+const tri = document.querySelector('#tri')
+
+let searchValue = ""
+let categoryValue = ""
+let triValue = ""
+
+function applyFilters() {
+    let result = data.plants.filter(plant => {
+        const matchSearch =
+            plant.name.trim().toLowerCase().startsWith(searchValue) ||
+            plant.scientificName.trim().toLowerCase().startsWith(searchValue)
+        const matchCategory = categoryValue === "" || plant.category === categoryValue
+        return matchSearch && matchCategory
+    })
+
+    if (triValue === "nom(A-Z)") result.sort((a, b) => a.name.localeCompare(b.name))
+    if (triValue === "nom(Z-A)") result.sort((a, b) => b.name.localeCompare(a.name))
+    if (triValue === "prix(croissant)") result.sort((a, b) => a.price - b.price)
+    if (triValue === "prix(décroissant)") result.sort((a, b) => b.price - a.price)
+    if (triValue === "quantité") result.sort((a, b) => b.quantity - a.quantity)
+
+    filteredPlants = result
+    currentPage = 1
+
+    if (result.length === 0) {
+        message.classList.remove('hidden')
+    } else {
+        message.classList.add('hidden')
+    }
     renderCards()
 }
+
+search.addEventListener('input', () => {
+    searchValue = search.value.toLowerCase().trim()
+    applyFilters()
+})
+filter.addEventListener('change', () => {
+    categoryValue = filter.value
+    applyFilters()
+})
+tri.addEventListener('change', () => {
+    triValue = tri.value
+    applyFilters()
+})
+renderCards()

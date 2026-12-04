@@ -24,4 +24,19 @@ filterCity.addEventListener('change',()=>{
     temp.textContent = temperature + temperature_unit
     vent.textContent = vent_speed + vent_unit
     precipitation.textContent = rain + rain_unit
+
+
+    let conseil = ""
+    if (rain > 0) {
+        conseil = "Risque de pluie : réduire l'arrosage extérieur"
+    } else if (temperature > 35) {
+        conseil = "Forte chaleur : surveiller l'hydratation"
+    } else {
+        conseil = "Conditions idéales : arrosage normal"
+    }
+
+    const conseilMessage = document.querySelector('#conseil')
+    const weatherMessage = document.querySelector('#weatherMessage')
+    weatherMessage.classList.remove('hidden')
+    conseilMessage.textContent = conseil
 })

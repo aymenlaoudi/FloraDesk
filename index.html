@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" class="scroll-pt-24">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,14 +13,14 @@
             <img class="w-8" src="./img/logo FloraDesk.png" alt="logo">
             <h2 class="font-bold text-lg text-green-700">FloraDesk</h2>
         </a>
-        <div class="flex items-center text-gray-500 gap-8 pr-20">
+        <div class="flex items-center text-gray-500 gap-8 pr-20 max-md:hidden">
             <a href="" class="text-sm text-gray-500 font-medium">Tableau de bord</a>
             <a href="#weather" class="text-sm text-gray-500 font-medium">Meteo</a>
             <a href="#plants" class="text-sm text-gray-500 font-medium">Inventaire des plantes</a>
         </div>
     </header>
-    <main class="w-full px-20">
-        <section class="grid grid-cols-3 gap-4 my-4">
+    <main class="w-full px-20 max-lg:px-10 max-md:px-4">
+        <section class="grid grid-cols-3 gap-4 my-4 max-md:grid-cols-1">
             <div class="bg-yellow-50 border border-gray-100 rounded-xl shadow-sm p-5">
                 <span class="text-sm text-gray-500 font-medium">Références de plantes</span>
                 <div class="flex items-baseline gap-2 mt-2">
@@ -30,7 +30,7 @@
             </div>
 
             <div class="bg-yellow-50 border border-gray-100 rounded-xl shadow-sm p-5">
-                <span class="text-sm text-gray-500 font-medium">quantité totale</span>
+                <span class="text-sm text-gray-500 font-medium">Quantité totale</span>
                 <div class="flex items-baseline gap-2 mt-2">
                     <span class="font-bold text-3xl text-gray-900" id="quantite"></span>
                     <span class="text-sm text-gray-500">unites</span>
@@ -46,7 +46,7 @@
 
         </section>
         <section id="weather" class="w-full bg-[url('/img/bg.jpg')] bg-cover bg-center bg-no-repeat rounded-2xl shadow-lg p-6">
-            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100 max-md:flex-col max-md:items-start max-md:gap-4">
                 <div class="flex items-center gap-3">
                 <div class="bg-green-100 text-green-700 w-10 h-10 rounded-xl flex items-center justify-center">
                     <i class="fa-solid fa-location-dot"></i>
@@ -59,7 +59,7 @@
                 </div>
                 </div>
                 <select class="rounded-xl border border-gray-200 bg-blue-100 px-4 py-2 font-semibold cursor-pointer" name="ville" id="ville">
-                    <option value="" disabled selected>-- Select your choise --</option>
+                    <option value="" disabled selected>-- Choisissez une ville --</option>
                     <option value="Rabat">Rabat</option>
                     <option value="Youssoufia">Youssoufia</option>
                     <option value="Nador">Nador</option>
@@ -78,7 +78,7 @@
                     <span class="text-4xl font-bold" id="temp"></span>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1">
                 <div class="bg-blue-100 border rounded-xl p-3 flex items-center gap-3">
                     <i class="fa-solid fa-wind"></i>
                     <div class="flex flex-col">
@@ -94,14 +94,12 @@
                     </div>
                 </div>
             </div>
-            <div class="flex flex-col">
-                <div>
-                    <h3></h3>
-                </div> 
+            <div id="weatherMessage" class="w-full bg-blue-50 border border-blue-400 shadow-xl text-gray-700 text-center text-2xl font-bold p-8 rounded-2xl my-6 max-md:text-lg max-md:p-4 hidden">
+                <p id="conseil"></p>
             </div>
         </section>
         <section class="p-6 m-4" id="plants">
-            <div class="flex justify-between">
+            <div class="flex justify-between max-md:flex-col max-md:gap-4">
             <div class="flex flex-col">
                 <h2 class="text-2xl font-bold">Inventaire des plantes</h2>
                 <p class="text-sm text-gray-400 font-medium">Gérez vos références botaniques, niveaux de stock et tarifs en Dirhams (DH).</p>
@@ -112,19 +110,20 @@
             </div>
         </section>
         <section class="bg-green-200 rounded-2xl shadow-lg p-6 m-4">
-            <div class="grid grid-cols-4 gap-4">
-                <div class="col-span-2">
+            <div class="grid grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
+                <div class="col-span-2 max-md:col-span-1">
                 <input id="search" type="text" class="bg-green-50 w-full h-10 rounded-xl border border-gray-200 text-center" placeholder="Rechercher des plantes">
                 </div>
                 <select name="plantes" id="filter" class="rounded-xl border border-gray-200 bg-green-50 px-4 py-2 font-semibold cursor-pointer">
-                    <option value="" disabled selected> -- selectionné votre choix -- </option>
+                    <option value="" disabled selected> -- Sélectionnez une option -- </option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
                     <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
                 </select>
                 <select name="plantes" id="tri" class="rounded-xl border border-gray-200 bg-green-50 px-4 py-2 font-semibold cursor-pointer">
-                    <option value="" disabled selected> -- selectioneé votre choix -- </option>
+                    <option value="" disabled selected> -- Sélectionnez une option -- </option>
                     <option value="nom(A-Z)">nom (A-Z)</option>
                     <option value="nom(Z-A)">nom (Z-A)</option>
                     <option value="prix(croissant)">prix (croissant)</option>
@@ -133,27 +132,24 @@
                 </select>
             </div>
         </section>
-        <section class="cards grid grid-cols-3 gap-4 bg-[#F5F5F5] p-6 m-4">
+        <section class="cards grid grid-cols-3 gap-4 bg-[#F5F5F5] p-6 m-4 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:m-0 max-md:p-2">
         </section>
-        <section id="message" class="w-full bg-red-50 border border-red-400 shadow-xl text-red-700 text-center text-4xl font-bold p-8 rounded-2xl mb-8 hidden">
+        <section id="message" class="w-full bg-red-50 border border-red-400 shadow-xl text-red-700 text-center text-4xl font-bold p-8 rounded-2xl mb-8 max-md:text-2xl hidden">
         </section>
         <section id="modal">
-            <div id="modal-card" class="fixed hidden inset-0 backdrop-blur-sm bg-black/50 flex items-center justify-center z-50">
-                <div class="bg-white rounded-2xl w-full max-w-md p-6">
+            <div id="modal-card" class="fixed hidden inset-0 backdrop-blur-sm bg-black/50 flex items-center justify-center z-50 p-4">
+                <div class="bg-white rounded-2xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
                     <div id="modal-content"></div>
                 </div>
             </div>
         </section>
-        <section id="pagination" class="flex justify-center gap-2 mb-20">
+        <section id="pagination" class="flex justify-center flex-wrap gap-2 mb-20">
             <button type="button" id="prevBtn" class="w-10 h-10 border-1 rounded-xl bg-white cursor-pointer hover:bg-green-400"><i class="fa-solid fa-chevron-left"></i></button>
             <div id="pageNumbers" class="flex gap-2"></div>
             <button type="button" id="nextBtn" class="w-10 h-10 border-1 rounded-xl bg-white cursor-pointer hover:bg-green-400"><i class="fa-solid fa-chevron-right"></i></button>
         </section>
     </main>
-    </div>
     <script type="module" src="./js/main.js"></script>
-    <script type="module" src="./js/api.js"></script>
     <script type="module" src="./js/render.js"></script>
-    <script type="module" src="./js/plants.js"></script>
 </body>
 </html>

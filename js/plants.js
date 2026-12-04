@@ -3,13 +3,11 @@ const content = document.querySelector('#modal-content')
 
 export function plantsCard(element) {
     const quantityColor = element.quantity <= 5 ? "text-red-600" : "text-green-600"
-    const badgeCritique = element.quantity <= 5 ?  "Stock critique" : ""
+    const badgeCritique = element.quantity <= 5 ? `<span class="bg-red-600 text-center text-sm text-white rounded-xl p-1">Stock critique</span>` : ""
     return `<div data-id="${element.id}" class="plant-card w-full rounded-xl overflow-hidden shadow-xl">
     <div class="relative">
     <img src="${element.image}" class="w-full h-48 object-cover">
-    <div class="absolute top-0 right-0 m-2">
-    <span class="bg-red-900 text-center text-sm text-white rounded-xl">${badgeCritique}</span>
-    </div>
+    <div class="absolute top-0 right-0 m-2">${badgeCritique}</div>
     </div>
     <div class="bg-white flex flex-col gap-4 px-4 py-4">
     <div class="flex justify-between">
@@ -52,7 +50,7 @@ export function openModal() {
             <input type="text" placeholder="Nom scientifique" class="a-scientific w-full border border-gray-300 rounded-xl px-3 py-2 mt-1">
         </div>
     </div>
-    <div class="grid grid-cols-2 gap-4">
+    <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1">
         <div>
             <label class="text-xs font-semibold">Catégorie</label>
             <select class="a-category w-full border border-gray-300 rounded-xl px-3 py-2 mt-1">
@@ -153,7 +151,7 @@ export function modifyModal(element) {
         </div>
         <div>
             <label class="text-xs font-semibold">URL de l'image</label>
-            <input type="text" placeholder="https://..." class="m-image w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
+            <input type="text" placeholder="https://exemple.com/..." class="m-image w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" 
             value="${element.image}">
         </div>
         <p class="errorMessage text-red-500 text-sm hidden">Remplis tous les champs obligatoires</p>
@@ -161,6 +159,7 @@ export function modifyModal(element) {
     <div class="flex justify-end gap-3 p-5">
         <button data-id="${element.id}" class="cancelBtn px-4 py-2 rounded-xl border cursor-pointer">Annuler</button>
         <button data-id="${element.id}" class="saveBtn px-4 py-2 rounded-xl bg-green-800 text-white cursor-pointer">Enregistrer la plante</button>
+    </div>
     </div>
     `
     const category = document.querySelector('.m-category')
