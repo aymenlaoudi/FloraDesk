@@ -3,8 +3,14 @@ const content = document.querySelector('#modal-content')
 
 export function plantsCard(element) {
     const quantityColor = element.quantity <= 5 ? "text-red-600" : "text-green-600"
+    const badgeCritique = element.quantity <= 5 ?  "Stock critique" : ""
     return `<div data-id="${element.id}" class="plant-card w-full rounded-xl overflow-hidden shadow-xl">
+    <div class="relative">
     <img src="${element.image}" class="w-full h-48 object-cover">
+    <div class="absolute top-0 right-0 m-2">
+    <span class="bg-red-900 text-center text-sm text-white rounded-xl">${badgeCritique}</span>
+    </div>
+    </div>
     <div class="bg-white flex flex-col gap-4 px-4 py-4">
     <div class="flex justify-between">
     <span class="p-1 bg-green-400 text-center text-sm text-white rounded-xl">${element.category}</span>
@@ -31,7 +37,7 @@ export function openModal() {
     modal.classList.remove('hidden')
     content.innerHTML = `
     <div>
-    <div class="flex justify-between items-center p-5 border-b">
+    <div class="flex justify-between items-center p-4 border-b">
         <h2 class="font-bold text-lg">Ajouter une nouvelle plante</h2>
     </div>
 
@@ -115,7 +121,7 @@ export function modifyModal(element) {
         <div>
             <label class="text-xs font-semibold">Catégorie</label>
             <select class="m-category w-full border border-gray-300 rounded-xl px-3 py-2 mt-1" >
-                <option value="">Sélectionner...</option>
+                <option value="" disabled>Sélectionner...</option>
                 <option value="Aromatique">Aromatique</option>
                 <option value="Plante d'intérieur">Plante d'intérieur</option>
                 <option value="Arbre fruitier">Arbre fruitier</option>
@@ -126,7 +132,7 @@ export function modifyModal(element) {
         <div>
             <label class="text-xs font-semibold">Exposition</label>
             <select class="m-exposition w-full border border-gray-300 rounded-xl px-3 py-2 mt-1">
-                <option value="">Sélectionner...</option>
+                <option value="" disabled>Sélectionner...</option>
                 <option value="Mi-ombre">Mi-ombre</option>
                 <option value="Plein soleil">Plein soleil</option>
                 <option value="Lumière indirecte">Lumière indirecte</option>

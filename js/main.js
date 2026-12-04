@@ -25,5 +25,3 @@ filterCity.addEventListener('change',()=>{
     vent.textContent = vent_speed + vent_unit
     precipitation.textContent = rain + rain_unit
 })
-
-

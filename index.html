@@ -13,19 +13,15 @@
             <img class="w-8" src="./img/logo FloraDesk.png" alt="logo">
             <h2 class="font-bold text-lg text-green-700">FloraDesk</h2>
         </a>
+        <div class="flex items-center text-gray-500 gap-8 pr-20">
+            <a href="" class="text-sm text-gray-500 font-medium">Tableau de bord</a>
+            <a href="#weather" class="text-sm text-gray-500 font-medium">Meteo</a>
+            <a href="#plants" class="text-sm text-gray-500 font-medium">Inventaire des plantes</a>
+        </div>
     </header>
-    <div class="flex min-h-screen font-sans">
-        <aside class="w-[250px] shrink-0 bg-[#2c3e50] p-5 text-white sticky top-20 h-screen">
-            <h2 class="text-xl font-bold">Menu</h2>
-            <ul class="mt-5 space-y-3">
-                <li href="" class="p-4 font-bold border rounded-xl hover:bg-green-700 cursor-pointer">Tableau de bord</li>
-                <li href="" class="p-4 font-bold border rounded-xl hover:bg-green-700 cursor-pointer">Météo</li>
-                <li href="" class="p-4 font-bold border rounded-xl hover:bg-green-700 cursor-pointer">Plantes</li>
-            </ul>
-        </aside>  
-    <main class="w-full">
-        <section class="grid grid-cols-3 gap-4 my-4 mx-4">
-            <div class="bg-white border border-gray-100 rounded-xl shadow-sm p-5">
+    <main class="w-full px-20">
+        <section class="grid grid-cols-3 gap-4 my-4">
+            <div class="bg-yellow-50 border border-gray-100 rounded-xl shadow-sm p-5">
                 <span class="text-sm text-gray-500 font-medium">Références de plantes</span>
                 <div class="flex items-baseline gap-2 mt-2">
                     <span class="font-bold text-3xl text-gray-900" id="references"></span>
@@ -33,14 +29,14 @@
                 </div>
             </div>
 
-            <div class="bg-white border border-gray-100 rounded-xl shadow-sm p-5">
+            <div class="bg-yellow-50 border border-gray-100 rounded-xl shadow-sm p-5">
                 <span class="text-sm text-gray-500 font-medium">quantité totale</span>
                 <div class="flex items-baseline gap-2 mt-2">
                     <span class="font-bold text-3xl text-gray-900" id="quantite"></span>
                     <span class="text-sm text-gray-500">unites</span>
                 </div>
             </div>
-            <div class="bg-white border border-gray-100 rounded-xl shadow-sm p-5">
+            <div class="bg-yellow-50 border border-gray-100 rounded-xl shadow-sm p-5">
                 <span class="text-sm text-gray-500 font-medium">Valeur financiere</span>
                 <div class="flex items-baseline gap-2 mt-2">
                     <span class="font-bold text-3xl text-gray-900" id="valeur"></span>
@@ -49,10 +45,10 @@
             </div>
 
         </section>
-        <section class="bg-white rounded-2xl shadow-lg p-6 m-4">
+        <section id="weather" class="w-full bg-[url('/img/bg.jpg')] bg-cover bg-center bg-no-repeat rounded-2xl shadow-lg p-6">
             <div class="flex items-center justify-between pb-4 border-b border-gray-100">
                 <div class="flex items-center gap-3">
-                <div class="bg-green-50 text-green-700 w-10 h-10 rounded-xl flex items-center justify-center">
+                <div class="bg-green-100 text-green-700 w-10 h-10 rounded-xl flex items-center justify-center">
                     <i class="fa-solid fa-location-dot"></i>
                 </div>
                 <div class="flex flex-col">
@@ -62,7 +58,7 @@
                 </p>
                 </div>
                 </div>
-                <select class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 font-semibold" name="ville" id="ville">
+                <select class="rounded-xl border border-gray-200 bg-blue-100 px-4 py-2 font-semibold cursor-pointer" name="ville" id="ville">
                     <option value="" disabled selected>-- Select your choise --</option>
                     <option value="Rabat">Rabat</option>
                     <option value="Youssoufia">Youssoufia</option>
@@ -75,7 +71,7 @@
                 </select>
             </div>
             <div class="flex items-center gap-4 py-4">
-                <div class="bg-yellow-50 text-orange-400 border border-yellow-200 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl">
+                <div class="bg-yellow-100 text-orange-400 border border-yellow-200 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl">
                     <i class="fa-solid fa-sun"></i>
                 </div>
                 <div>
@@ -83,14 +79,14 @@
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4">
-                <div class="bg-gray-50 border rounded-xl p-3 flex items-center gap-3">
+                <div class="bg-blue-100 border rounded-xl p-3 flex items-center gap-3">
                     <i class="fa-solid fa-wind"></i>
                     <div class="flex flex-col">
                     <span class="text-xs text-gray-400">la vitesse du vent</span>
                     <span class="font-bold" id="vent"></span>
                     </div>
                 </div>
-                <div class="bg-gray-50 border rounded-xl p-3 flex items-center gap-3">
+                <div class="bg-blue-100 border rounded-xl p-3 flex items-center gap-3">
                     <i class="fa-solid fa-cloud-rain text-blue-500"></i>
                     <div class="flex flex-col">
                     <span class="text-xs text-gray-400">précipitations</span>
@@ -104,7 +100,7 @@
                 </div> 
             </div>
         </section>
-        <section class="p-6 m-4">
+        <section class="p-6 m-4" id="plants">
             <div class="flex justify-between">
             <div class="flex flex-col">
                 <h2 class="text-2xl font-bold">Inventaire des plantes</h2>
@@ -115,19 +111,19 @@
             </div>
             </div>
         </section>
-        <section class="bg-white rounded-2xl shadow-lg p-6 m-4">
+        <section class="bg-green-200 rounded-2xl shadow-lg p-6 m-4">
             <div class="grid grid-cols-4 gap-4">
                 <div class="col-span-2">
-                <input id="search" type="text" class="bg-gray-50 w-full h-10 rounded-xl border border-gray-200 text-center" placeholder="Rechercher des plantes">
+                <input id="search" type="text" class="bg-green-50 w-full h-10 rounded-xl border border-gray-200 text-center" placeholder="Rechercher des plantes">
                 </div>
-                <select name="plantes" id="filter" class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 font-semibold">
+                <select name="plantes" id="filter" class="rounded-xl border border-gray-200 bg-green-50 px-4 py-2 font-semibold cursor-pointer">
                     <option value="" disabled selected> -- selectionné votre choix -- </option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
                     <option value="Succulente">Succulente</option>
                 </select>
-                <select name="plantes" id="tri" class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-2 font-semibold">
+                <select name="plantes" id="tri" class="rounded-xl border border-gray-200 bg-green-50 px-4 py-2 font-semibold cursor-pointer">
                     <option value="" disabled selected> -- selectioneé votre choix -- </option>
                     <option value="nom(A-Z)">nom (A-Z)</option>
                     <option value="nom(Z-A)">nom (Z-A)</option>
@@ -138,6 +134,8 @@
             </div>
         </section>
         <section class="cards grid grid-cols-3 gap-4 bg-[#F5F5F5] p-6 m-4">
+        </section>
+        <section id="message" class="w-full bg-red-50 border border-red-400 shadow-xl text-red-700 text-center text-4xl font-bold p-8 rounded-2xl mb-8 hidden">
         </section>
         <section id="modal">
             <div id="modal-card" class="fixed hidden inset-0 backdrop-blur-sm bg-black/50 flex items-center justify-center z-50">

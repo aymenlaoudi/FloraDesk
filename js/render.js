@@ -61,7 +61,13 @@ btns.addEventListener('click',(e) => {
 const search = document.querySelector('#search')
 function searchPlants() {
     const plants = search.value.toLowerCase().trim()
-    filteredPlants = data.plants.filter(plant => plant.name.toLowerCase().startsWith(plants))
+    filteredPlants = data.plants.filter(plant => plant.name.trim().toLowerCase().startsWith(plants) || plant.scientificName.trim().toLowerCase().startsWith(plants))
+    if(filteredPlants.length === 0){
+        message.classList.remove('hidden')
+        return showMessage()
+    }else{
+        message.classList.add('hidden')
+    }
     currentPage = 1
     renderCards()
 }
@@ -168,3 +174,13 @@ content.addEventListener('click',(e)=>{
     renderCards()
     modal.classList.add('hidden')
 })
+
+const message = document.querySelector('#message')
+const div = document.createElement('div')
+const p = document.createElement('p')
+p.textContent = "Plantes Introuvable"
+div.append(p)
+function showMessage() {
+    message.append(div)
+    renderCards()
+}
