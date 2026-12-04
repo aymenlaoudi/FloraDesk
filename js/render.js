@@ -1,5 +1,6 @@
 import { fetchData } from "./api.js";
 import { plantsCard , openModal , modifyModal } from "./plants.js";
+import { checkAdd , checkModify} from "./validators.js";
 
 const data = await fetchData('./data/plants.json')
 const saved = localStorage.getItem('plants')
@@ -15,7 +16,7 @@ valeur.textContent = data.plants.reduce((acc , plant) => (acc + (plant.price * p
 
 const cards = document.querySelector('.cards')
 const pageNumbers = document.querySelector('#pageNumbers')
-
+ 
 let cardPerPage = 12
 let currentPage = 1
 let filteredPlants = data.plants
@@ -142,6 +143,17 @@ content.addEventListener('click',(e)=>{
         modal.classList.add('hidden')
     const save = e.target.closest('.saveBtn')
     if(!save) return
+    const errorMessage = document.querySelector('.errorMessage')
+    let isValid
+    if(save.dataset.id){
+        isValid = checkModify()
+    } else {
+        isValid = checkAdd()
+    }
+    if (!isValid) {
+        errorMessage.classList.remove('hidden')
+        return
+    }
     if(save.dataset.id){
         const plant = data.plants.find(p => p.id == save.dataset.id)
         plant.name = document.querySelector('.m-name').value

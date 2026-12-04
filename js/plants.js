@@ -86,7 +86,7 @@ export function openModal() {
         </div>
         <div>
             <label class="text-xs font-semibold">URL de l'image</label>
-            <input type="text" placeholder="https://..." class="a-image w-full border border-gray-300 rounded-xl px-3 py-2 mt-1">
+            <input type="text" placeholder="https://exemple.com/..." class="a-image w-full border border-gray-300 rounded-xl px-3 py-2 mt-1">
         </div>
         <p class="errorMessage text-red-500 text-sm hidden">Remplis tous les champs obligatoires</p>
     </div>
