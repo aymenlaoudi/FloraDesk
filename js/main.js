@@ -96,6 +96,7 @@ const modal = document.querySelector('#modal-card')
 content.addEventListener('click',(e)=>{
     if (e.target.closest('.cancelBtn'))
         modal.classList.add('hidden')
+        document.body.classList.remove('overflow-hidden')
     const save = e.target.closest('.saveBtn')
     if(!save) return
     const errorMessage = document.querySelector('.errorMessage')
@@ -123,6 +124,7 @@ content.addEventListener('click',(e)=>{
         renderStats()
         applyFilters()
         modal.classList.add('hidden')
+        document.body.classList.remove('overflow-hidden')
         return
     }
 
@@ -141,6 +143,13 @@ content.addEventListener('click',(e)=>{
     localStorage.setItem('plants',JSON.stringify(data.plants))
     applyFilters()
     modal.classList.add('hidden')
+    document.body.classList.remove('overflow-hidden')
+})
+
+modal.addEventListener('click',(e)=>{
+    if(e.target === modal){
+        modal.classList.add('hidden')
+    }
 })
 
 const message = document.querySelector('#message')

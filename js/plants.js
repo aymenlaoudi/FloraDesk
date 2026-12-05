@@ -33,6 +33,7 @@ export function plantsCard(element) {
 
 export function openModal() {
     modal.classList.remove('hidden')
+    document.body.classList.add('overflow-hidden')
     content.innerHTML = `
     <div>
     <div class="flex justify-between items-center p-4 border-b">
@@ -167,4 +168,5 @@ export function modifyModal(element) {
     const exposition = document.querySelector('.m-exposition')
     exposition.value = element.exposition
     modal.classList.remove('hidden')
+    document.body.classList.add('overflow-hidden')
 }
