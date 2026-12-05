@@ -1,0 +1,23 @@
+{
+  "name": "floradesk",
+  "version": "1.0.0",
+  "description": "Application web pour gérer l'inventaire d'une pépinière et consulter la météo selon la ville. Projet réalisé en JavaScript Vanilla, sans framework, dans le cadre de la formation YouCode.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aymenlaoudi/FloraDesk.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aymenlaoudi/FloraDesk/issues"
+  },
+  "homepage": "https://github.com/aymenlaoudi/FloraDesk#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
