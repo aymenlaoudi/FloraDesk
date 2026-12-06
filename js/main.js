@@ -1,4 +1,5 @@
 import { fetchData } from "./api.js";
+import { ManageMeteo } from "./meteo.js";
 import { plantsCard , openModal , modifyModal } from "./plants.js";
 import { checkAdd , checkModify} from "./validators.js";
 
@@ -205,3 +206,4 @@ tri.addEventListener('change', () => {
     applyFilters()
 })
 renderCards()
+ManageMeteo()
