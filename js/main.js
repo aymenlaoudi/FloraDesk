@@ -150,6 +150,7 @@ content.addEventListener('click',(e)=>{
 modal.addEventListener('click',(e)=>{
     if(e.target === modal){
         modal.classList.add('hidden')
+        document.body.classList.remove('overflow-hidden')
     }
 })
 
